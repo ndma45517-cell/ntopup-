@@ -12,14 +12,14 @@ header{background:#102b50;padding:22px;text-align:center}
 header h1{color:#42a5ff;margin:0}
 header p{color:#cbdcf5}
 .hero{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#123d70,#071426)}
-button{background:#1688ff;color:white;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
+button{background:#1688ff;color:white;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer;margin:5px}
 .container{max-width:800px;margin:auto;padding:15px}
 .card{background:#102b50;padding:20px;margin:14px 0;border-radius:13px;text-align:center}
 .card h3{color:#42a5ff}
 .price{display:flex;justify-content:space-between;align-items:center;background:#18385e;padding:12px;margin:9px 0;border-radius:8px;gap:8px}
-.price button{padding:9px 13px}
 .hidden{display:none}
-input{width:100%;padding:13px;margin:10px 0;border-radius:7px;border:0}
+input,textarea{width:100%;padding:13px;margin:10px 0;border-radius:7px;border:0}
+textarea{min-height:100px}
 footer{text-align:center;padding:25px;color:#aaa}
 a{color:#42a5ff}
 </style>
@@ -54,7 +54,7 @@ a{color:#42a5ff}
 </div>
 <div class="card">
 <h3>🛟 SUPPORT</h3>
-<a href="https://t.me/ntopup123">CONTACT SUPPORT</a>
+<a href="https://t.me/ntopup12" target="_blank">CONTACT SUPPORT</a>
 </div>
 </section>
 
@@ -106,7 +106,23 @@ a{color:#42a5ff}
 <p>👤 NAME: NAGEL DAWIT</p>
 <p>Send the exact order amount and check the recipient name.</p>
 <p id="paymentorder"></p>
-<a href="https://t.me/ntopup123">SEND PAYMENT PROOF TO SUPPORT</a>
+
+<hr>
+<h3>📤 SEND PAYMENT PROOF</h3>
+<p>Upload your payment screenshot or enter your payment SMS.</p>
+
+<form id="proofForm">
+<label>Payment Screenshot</label>
+<input type="file" id="proofImage" accept="image/*">
+
+<label>Payment SMS (Optional)</label>
+<textarea id="proofSMS" placeholder="Paste your payment SMS here"></textarea>
+
+<button type="submit">SEND PAYMENT PROOF</button>
+</form>
+
+<p id="proofStatus"></p>
+<a href="https://t.me/ntopup12" target="_blank">CONTACT SUPPORT</a>
 </div>
 </section>
 
@@ -127,9 +143,11 @@ const ff=[
 ["341 💎","600 ETB"],["583 💎","1000 ETB"],
 ["1188 💎","2000 ETB"],["2420 💎","4000 ETB"]
 ];
+
 const membership=[
 ["Weekly","500 ETB"],["Monthly","2900 ETB"]
 ];
+
 const levelup=[
 ["LV6 ➡️ 120 💎","120 ETB"],
 ["LV10 ➡️ 200 💎","170 ETB"],
@@ -138,11 +156,13 @@ const levelup=[
 ["LV25 ➡️ 200 💎","170 ETB"],
 ["LV30 ➡️ 350 💎","310 ETB"]
 ];
+
 const pubg=[
 ["60 UC","200 ETB"],["120 UC","400 ETB"],
 ["325 UC","950 ETB"],["660 UC","2000 ETB"],
 ["1800 UC","5000 ETB"],["3850 UC","9000 ETB"]
 ];
+
 const premium=[
 ["1 MONTH","900 ETB"],["3 MONTHS","2600 ETB"],
 ["6 MONTHS","3600 ETB"],["12 MONTHS","6000 ETB"]
@@ -154,6 +174,7 @@ document.getElementById(id).innerHTML=items.map(x=>
 <button onclick="order('${x[0]} = ${x[1]}')">ORDER</button></div>`
 ).join("");
 }
+
 render("ff",ff);
 render("membership",membership);
 render("levelup",levelup);
@@ -161,12 +182,11 @@ render("pubgprices",pubg);
 render("premiumprices",premium);
 
 let selected="";
-let currentSection="services";
+let customerAccount="";
 
 function show(id){
 document.querySelectorAll(".container section").forEach(s=>s.classList.add("hidden"));
 document.getElementById(id).classList.remove("hidden");
-currentSection=id;
 }
 
 function order(product){
@@ -177,20 +197,54 @@ show("checkout");
 
 function confirmOrder(){
 let account=document.getElementById("account").value.trim();
+
 if(!account){
 alert("Please enter your ID or username");
 return;
 }
+
 if(account.length<5){
 alert("Please enter a valid ID or username");
 return;
 }
+
+customerAccount=account;
+
 document.getElementById("paymentorder").innerText=
-"ORDER: "+selected+" | ACCOUNT: "+account;
+"ORDER: "+selected+" | ACCOUNT: "+customerAccount;
+
 document.getElementById("orderhistory").innerText=
-selected+" — "+account+" — WAITING FOR PAYMENT";
+selected+" — "+customerAccount+" — WAITING FOR PAYMENT";
+
 show("payment");
 }
+
+document.getElementById("proofForm").addEventListener("submit",async function(e){
+e.preventDefault();
+
+const image=document.getElementById("proofImage").files[0];
+const sms=document.getElementById("proofSMS").value.trim();
+
+if(!image && !sms){
+alert("Please upload a screenshot or enter your payment SMS.");
+return;
+}
+
+if(image && image.size>5*1024*1024){
+alert("Image must be smaller than 5 MB.");
+return;
+}
+
+const formData=new FormData();
+formData.append("product",selected);
+formData.append("account",customerAccount);
+formData.append("screenshot",image || "");
+formData.append("payment_sms",sms);
+
+document.getElementById("proofStatus").innerText=
+"Backend connection is not configured yet.";
+
+});
 </script>
 </body>
 </html>
