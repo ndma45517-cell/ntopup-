@@ -1,2 +1,111 @@
-# ntopup-<h1>Ñ TOP UP</h1>
-<p>Welcome to Ethiopia's Top Up Store!</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ñ TOP UP</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#071426;
+color:white;
+}
+header{
+background:#102b50;
+padding:22px;
+text-align:center;
+}
+header h1{color:#42a5ff;margin:0}
+header p{color:#cbdcf5}
+.hero{
+text-align:center;
+padding:45px 15px;
+background:linear-gradient(135deg,#123d70,#071426);
+}
+.hero h2{font-size:30px}
+.hero button{
+background:#1688ff;
+color:white;
+border:0;
+padding:13px 25px;
+border-radius:8px;
+font-weight:bold;
+}
+.container{padding:20px;max-width:800px;margin:auto}
+.card{
+background:#102b50;
+padding:20px;
+margin:15px 0;
+border-radius:14px;
+text-align:center;
+}
+.card h3{color:#42a5ff}
+.card button{
+background:#1688ff;
+color:white;
+border:0;
+padding:12px 22px;
+border-radius:7px;
+}
+footer{
+text-align:center;
+padding:25px;
+color:#aaa;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Ñ TOP UP</h1>
+<p>ETHIOPIA'S DIGITAL TOP-UP STORE</p>
+</header>
+
+<section class="hero">
+<h2>WELCOME TO Ñ TOP UP</h2>
+<p>Fast, Safe & Trusted Digital Top-Up Service</p>
+<button onclick="document.getElementById('services').scrollIntoView()">GET STARTED</button>
+</section>
+
+<div class="container" id="services">
+
+<div class="card">
+<h3>💎 FREE FIRE</h3>
+<p>Instant Diamond Top-Up</p>
+<button onclick="order('FREE FIRE')">ORDER NOW</button>
+</div>
+
+<div class="card">
+<h3>🎮 PUBG UC</h3>
+<p>Fast UC Top-Up</p>
+<button onclick="order('PUBG UC')">ORDER NOW</button>
+</div>
+
+<div class="card">
+<h3>⭐ TELEGRAM PREMIUM</h3>
+<p>Premium Subscription</p>
+<button onclick="order('TELEGRAM PREMIUM')">ORDER NOW</button>
+</div>
+
+<div class="card">
+<h3>🛟 SUPPORT</h3>
+<p>Need Help? Contact Us</p>
+<a href="https://t.me/ntopup123" style="color:#42a5ff">CONTACT SUPPORT</a>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Ñ TOP UP. All Rights Reserved.</p>
+</footer>
+
+<script>
+function order(service){
+alert("You selected "+service+". Please contact our support channel: @ntopup123");
+}
+</script>
+
+</body>
+</html>
