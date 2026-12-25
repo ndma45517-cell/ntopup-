@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,106 +7,190 @@
 <title>Ñ TOP UP</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#071426;
-color:white;
-}
-header{
-background:#102b50;
-padding:22px;
-text-align:center;
-}
+body{margin:0;font-family:Arial;background:#071426;color:white}
+header{background:#102b50;padding:22px;text-align:center}
 header h1{color:#42a5ff;margin:0}
 header p{color:#cbdcf5}
-.hero{
-text-align:center;
-padding:45px 15px;
-background:linear-gradient(135deg,#123d70,#071426);
-}
-.hero h2{font-size:30px}
-.hero button{
-background:#1688ff;
-color:white;
-border:0;
-padding:13px 25px;
-border-radius:8px;
-font-weight:bold;
-}
-.container{padding:20px;max-width:800px;margin:auto}
-.card{
-background:#102b50;
-padding:20px;
-margin:15px 0;
-border-radius:14px;
-text-align:center;
-}
+.hero{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#123d70,#071426)}
+button{background:#1688ff;color:white;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
+.container{max-width:800px;margin:auto;padding:15px}
+.card{background:#102b50;padding:20px;margin:14px 0;border-radius:13px;text-align:center}
 .card h3{color:#42a5ff}
-.card button{
-background:#1688ff;
-color:white;
-border:0;
-padding:12px 22px;
-border-radius:7px;
-}
-footer{
-text-align:center;
-padding:25px;
-color:#aaa;
-}
+.price{display:flex;justify-content:space-between;align-items:center;background:#18385e;padding:12px;margin:9px 0;border-radius:8px;gap:8px}
+.price button{padding:9px 13px}
+.hidden{display:none}
+input{width:100%;padding:13px;margin:10px 0;border-radius:7px;border:0}
+footer{text-align:center;padding:25px;color:#aaa}
+a{color:#42a5ff}
 </style>
 </head>
 <body>
 
 <header>
-<h1>Ñ TOP UP</h1>
+<h1>Ñ TOP UP 💎</h1>
 <p>ETHIOPIA'S DIGITAL TOP-UP STORE</p>
 </header>
 
 <section class="hero">
 <h2>WELCOME TO Ñ TOP UP</h2>
 <p>Fast, Safe & Trusted Digital Top-Up Service</p>
-<button onclick="document.getElementById('services').scrollIntoView()">GET STARTED</button>
+<button onclick="show('services')">GET STARTED</button>
 </section>
 
-<div class="container" id="services">
+<div class="container">
 
+<section id="services">
 <div class="card">
 <h3>💎 FREE FIRE</h3>
-<p>Instant Diamond Top-Up</p>
-<button onclick="order('FREE FIRE')">ORDER NOW</button>
+<button onclick="show('freefire')">VIEW PACKAGES</button>
 </div>
-
 <div class="card">
 <h3>🎮 PUBG UC</h3>
-<p>Fast UC Top-Up</p>
-<button onclick="order('PUBG UC')">ORDER NOW</button>
+<button onclick="show('pubg')">VIEW PACKAGES</button>
 </div>
-
 <div class="card">
 <h3>⭐ TELEGRAM PREMIUM</h3>
-<p>Premium Subscription</p>
-<button onclick="order('TELEGRAM PREMIUM')">ORDER NOW</button>
+<button onclick="show('premium')">VIEW PACKAGES</button>
 </div>
-
 <div class="card">
 <h3>🛟 SUPPORT</h3>
-<p>Need Help? Contact Us</p>
-<a href="https://t.me/ntopup123" style="color:#42a5ff">CONTACT SUPPORT</a>
+<a href="https://t.me/ntopup123">CONTACT SUPPORT</a>
 </div>
+</section>
+
+<section id="freefire" class="hidden">
+<div class="card">
+<h2>💎 FREE FIRE</h2>
+<h3>INSTANT DIAMONDS</h3>
+<div id="ff"></div>
+<h3>MEMBERSHIP</h3>
+<div id="membership"></div>
+<h3>LEVEL UP PACKAGE</h3>
+<div id="levelup"></div>
+<button onclick="show('services')">🔙 BACK</button>
+</div>
+</section>
+
+<section id="pubg" class="hidden">
+<div class="card">
+<h2>🎮 PUBG UC</h2>
+<div id="pubgprices"></div>
+<button onclick="show('services')">🔙 BACK</button>
+</div>
+</section>
+
+<section id="premium" class="hidden">
+<div class="card">
+<h2>⭐ TELEGRAM PREMIUM</h2>
+<div id="premiumprices"></div>
+<button onclick="show('services')">🔙 BACK</button>
+</div>
+</section>
+
+<section id="checkout" class="hidden">
+<div class="card">
+<h2>🛒 YOUR ORDER</h2>
+<p id="selected"></p>
+<label>Enter Player ID / Telegram Username</label>
+<input id="account" placeholder="Enter ID or @username">
+<button onclick="confirmOrder()">CONTINUE</button>
+<button onclick="show('services')">CANCEL</button>
+</div>
+</section>
+
+<section id="payment" class="hidden">
+<div class="card">
+<h2>💳 PAYMENT METHODS</h2>
+<p>WE ACCEPT ONLY TELEBIRR</p>
+<p>📱 PHONE: 0933143298</p>
+<p>👤 NAME: NAGEL DAWIT</p>
+<p>Send the exact order amount and check the recipient name.</p>
+<p id="paymentorder"></p>
+<a href="https://t.me/ntopup123">SEND PAYMENT PROOF TO SUPPORT</a>
+</div>
+</section>
+
+<section id="orders" class="card">
+<h3>🛒 MY ORDERS</h3>
+<p id="orderhistory">No orders yet.</p>
+</section>
 
 </div>
 
 <footer>
-<p>© 2026 Ñ TOP UP. All Rights Reserved.</p>
+© 2026 Ñ TOP UP. All Rights Reserved.
 </footer>
 
 <script>
-function order(service){
-alert("You selected "+service+". Please contact our support channel: @ntopup123");
+const ff=[
+["110 💎","200 ETB"],["231 💎","400 ETB"],
+["341 💎","600 ETB"],["583 💎","1000 ETB"],
+["1188 💎","2000 ETB"],["2420 💎","4000 ETB"]
+];
+const membership=[
+["Weekly","500 ETB"],["Monthly","2900 ETB"]
+];
+const levelup=[
+["LV6 ➡️ 120 💎","120 ETB"],
+["LV10 ➡️ 200 💎","170 ETB"],
+["LV15 ➡️ 200 💎","170 ETB"],
+["LV20 ➡️ 200 💎","170 ETB"],
+["LV25 ➡️ 200 💎","170 ETB"],
+["LV30 ➡️ 350 💎","310 ETB"]
+];
+const pubg=[
+["60 UC","200 ETB"],["120 UC","400 ETB"],
+["325 UC","950 ETB"],["660 UC","2000 ETB"],
+["1800 UC","5000 ETB"],["3850 UC","9000 ETB"]
+];
+const premium=[
+["1 MONTH","900 ETB"],["3 MONTHS","2600 ETB"],
+["6 MONTHS","3600 ETB"],["12 MONTHS","6000 ETB"]
+];
+
+function render(id,items){
+document.getElementById(id).innerHTML=items.map(x=>
+`<div class="price"><span>${x[0]} = ${x[1]}</span>
+<button onclick="order('${x[0]} = ${x[1]}')">ORDER</button></div>`
+).join("");
+}
+render("ff",ff);
+render("membership",membership);
+render("levelup",levelup);
+render("pubgprices",pubg);
+render("premiumprices",premium);
+
+let selected="";
+let currentSection="services";
+
+function show(id){
+document.querySelectorAll(".container section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+currentSection=id;
+}
+
+function order(product){
+selected=product;
+document.getElementById("selected").innerText=product;
+show("checkout");
+}
+
+function confirmOrder(){
+let account=document.getElementById("account").value.trim();
+if(!account){
+alert("Please enter your ID or username");
+return;
+}
+if(account.length<5){
+alert("Please enter a valid ID or username");
+return;
+}
+document.getElementById("paymentorder").innerText=
+"ORDER: "+selected+" | ACCOUNT: "+account;
+document.getElementById("orderhistory").innerText=
+selected+" — "+account+" — WAITING FOR PAYMENT";
+show("payment");
 }
 </script>
-
 </body>
 </html>
