@@ -115,7 +115,7 @@ a{color:#42a5ff}
 <label>Payment Screenshot</label>
 <input type="file" id="proofImage" accept="image/*">
 
-<label>Payment SMS (Optional)</label>
+<label>Payment SMS</label>
 <textarea id="proofSMS" placeholder="Paste your payment SMS here"></textarea>
 
 <button type="submit">SEND PAYMENT PROOF</button>
@@ -241,9 +241,28 @@ formData.append("account",customerAccount);
 formData.append("screenshot",image || "");
 formData.append("payment_sms",sms);
 
-document.getElementById("proofStatus").innerText=
-"Backend connection is not configured yet.";
+document.getElementById("proofStatus").innerText="Sending...";
 
+try{
+const response=await fetch("/payment-proof",{
+method:"POST",
+body:formData
+});
+
+if(!response.ok)throw new Error("Failed");
+
+const result=await response.json();
+
+document.getElementById("proofStatus").innerText=
+"Payment proof submitted. Order ID: "+result.order_id;
+
+document.getElementById("orderhistory").innerText=
+selected+" — "+customerAccount+" — PAYMENT SUBMITTED";
+
+}catch(error){
+document.getElementById("proofStatus").innerText=
+"Backend is not connected. Please contact support.";
+}
 });
 </script>
 </body>
